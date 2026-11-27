@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
-import { Linkedin, Mail } from "lucide-react";
+import { Instagram, Linkedin, Mail, Youtube } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
 import { site } from "@/lib/site";
 
@@ -8,6 +8,8 @@ type SocialLink = { href: string; label: string; Icon: ComponentType<SVGProps<SV
 const candidates: Array<{ href: string | undefined; label: string; Icon: SocialLink["Icon"] }> = [
   { href: site.github, label: "GitHub", Icon: GitHubIcon },
   { href: site.linkedin, label: "LinkedIn", Icon: Linkedin },
+  { href: site.youtube, label: "YouTube", Icon: Youtube },
+  { href: site.instagram, label: "Instagram", Icon: Instagram },
   { href: site.email ? `mailto:${site.email}` : undefined, label: "Email", Icon: Mail },
 ];
 

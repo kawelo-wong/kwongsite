@@ -10,7 +10,9 @@ export const site = {
   url: "https://kawelowong.com",
   github: "https://github.com/kawelo-wong",
   email: undefined as string | undefined,
-  linkedin: undefined as string | undefined,
+  linkedin: "https://www.linkedin.com/in/kawelo-wong-07b506257/",
+  youtube: "https://www.youtube.com/",
+  instagram: "https://www.instagram.com/",
 } as const;
 
 export type Project = {
