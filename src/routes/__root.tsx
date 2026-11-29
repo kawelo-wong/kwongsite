@@ -11,11 +11,13 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Backdrop } from "@/components/Sections";
 import { site } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4">
+    <div className="relative isolate flex min-h-[70vh] items-center justify-center px-4 pt-24">
+      <Backdrop tone="dusk" />
       <div className="max-w-md text-center">
         <h1 className="text-7xl text-foreground">404</h1>
         <h2 className="mt-4 text-xl text-foreground">Page not found</h2>
@@ -25,7 +27,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="inline-flex rounded-xl bg-black px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             Go home
           </Link>
@@ -40,7 +42,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4">
+    <div className="relative isolate flex min-h-[70vh] items-center justify-center px-4 pt-24">
+      <Backdrop tone="dusk" />
       <div className="max-w-md text-center">
         <h1 className="text-xl text-foreground">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -52,13 +55,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex rounded-full bg-black px-6 py-3 text-sm font-semibold text-white"
+            className="inline-flex rounded-xl bg-black px-6 py-3 text-sm font-semibold text-white"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex rounded-full border border-foreground px-6 py-3 text-sm font-semibold"
+            className="inline-flex rounded-xl border border-foreground px-6 py-3 text-sm font-semibold"
           >
             Go home
           </a>
@@ -85,7 +88,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Yellowtail&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],

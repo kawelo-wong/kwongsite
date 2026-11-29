@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { CARD, DarkSection, PageHero, SAND, SectionTab } from "@/components/Sections";
+import { BigHeading, CONTAINER, PageHero, SAND, SceneCard } from "@/components/Sections";
 import { education, site, skills } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
@@ -37,65 +37,64 @@ function About() {
       </PageHero>
 
       {/* Bio */}
-      <section aria-labelledby="about-bio" className="grid bg-white md:grid-cols-2">
-        <div className="flex items-center px-6 py-16 sm:px-12 sm:py-20 lg:px-16">
-          <div className="max-w-xl space-y-6 text-lg leading-relaxed text-pretty text-neutral-800">
-            <h2 id="about-bio" className="text-4xl text-neutral-900 sm:text-5xl">
-              Hi, I’m Kawelo
-            </h2>
+      <section aria-labelledby="about-bio" className={`${CONTAINER} pt-8`}>
+        <BigHeading id="about-bio">Hi, I’m Kawelo</BigHeading>
+        <div className="mt-8 grid gap-10 md:grid-cols-[1fr_18rem]">
+          <div className="space-y-5 text-[17px] leading-relaxed text-pretty text-neutral-800">
             {bio.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </div>
-        <div className={`${SAND} flex items-center px-6 py-16 sm:px-12 sm:py-20 lg:px-16`}>
-          <dl className="w-full max-w-md space-y-8">
+          <dl className={`${SAND} h-fit space-y-6 p-6`}>
             {offline.map((item) => (
-              <div key={item.label} className="border-l-2 border-neutral-900 pl-5">
-                <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-[#3f6f18]">
+              <div key={item.label}>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
                   {item.label}
                 </dt>
-                <dd className="mt-1 font-display text-2xl font-extrabold leading-tight">
-                  {item.text}
-                </dd>
+                <dd className="mt-1 text-lg font-bold leading-snug">{item.text}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      {/* Education & skills */}
-      <DarkSection labelledBy="about-education" tone="dusk">
-        <div className="-ml-4 sm:-ml-6">
-          <SectionTab id="about-education">Education</SectionTab>
-        </div>
-        <ul className="mt-10 space-y-4">
-          {education.map((entry) => (
-            <li key={entry.school} className={`${CARD} p-6`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="text-xl leading-tight">{entry.school}</h3>
-                <p className="text-sm text-neutral-700">
+      {/* Education */}
+      <section aria-labelledby="about-education" className={`${CONTAINER} pt-20 sm:pt-28`}>
+        <BigHeading id="about-education">Education</BigHeading>
+        <ul className="mt-4 grid gap-4 md:grid-cols-2">
+          {education.map((entry, i) => (
+            <li key={entry.school}>
+              <SceneCard
+                tone={i === 0 ? "dusk" : "clay"}
+                className="flex h-full min-h-[18rem] flex-col justify-end p-6 sm:p-8"
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
                   {entry.location} · {entry.dates}
                 </p>
-              </div>
-              <p className="mt-1 text-[0.95rem] italic text-neutral-800">{entry.credential}</p>
-              <p className="mt-2 text-[0.95rem] text-neutral-800">{entry.note}</p>
+                <h3 className="mt-2 text-2xl leading-tight">{entry.school}</h3>
+                <p className="mt-2 text-[0.95rem] italic text-white/90">{entry.credential}</p>
+                <p className="mt-2 text-sm text-white/75">{entry.note}</p>
+              </SceneCard>
             </li>
           ))}
         </ul>
+      </section>
 
-        <div className="-ml-4 mt-16 sm:-ml-6">
-          <SectionTab id="about-skills">Toolkit</SectionTab>
-        </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Toolkit */}
+      <section
+        aria-labelledby="about-skills"
+        className={`${CONTAINER} pb-24 pt-20 sm:pb-32 sm:pt-28`}
+      >
+        <BigHeading id="about-skills">Toolkit</BigHeading>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((s) => (
-            <li key={s.group} className={`${CARD} p-6`}>
+            <li key={s.group} className={`${SAND} p-6`}>
               <h3 className="text-lg">{s.group}</h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {s.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-full bg-neutral-900 px-3 py-1 text-xs font-semibold text-white"
+                    className="rounded-lg bg-black px-2.5 py-1 text-xs font-semibold text-white"
                   >
                     {item}
                   </li>
@@ -108,13 +107,13 @@ function About() {
         <div className="mt-12 flex justify-center">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 rounded-full bg-white py-4 pl-8 pr-6 text-base font-semibold text-black shadow-lg transition hover:bg-neutral-200"
+            className="inline-flex items-center gap-2 rounded-xl bg-black py-3 pl-6 pr-4 text-sm font-semibold text-white shadow-[0_2px_10px_rgb(0_0_0/0.15)] transition-colors hover:bg-neutral-800"
           >
             See my projects
-            <ChevronRight aria-hidden="true" className="h-5 w-5" />
+            <ChevronRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
-      </DarkSection>
+      </section>
     </main>
   );
 }
